@@ -1,7 +1,7 @@
 package fuzs.geodecraft.common.data.tags;
 
 import fuzs.geodecraft.common.init.BlockRegistry;
-import fuzs.geodecraft.common.init.TagRegistry;
+import fuzs.geodecraft.common.init.ModTags;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -178,16 +178,16 @@ public class ModBlockTagsProvider extends AbstractTagsProvider<Block> {
         this.tag(BlockTags.STAIRS).add(BlockRegistry.SMOOTH_END_STONE_STAIRS);
         this.tag(BlockTags.SLABS).add(BlockRegistry.SMOOTH_END_STONE_SLAB);
 
-        this.tag(TagRegistry.Blocks.NETHER_QUARTZ_CRYSTAL_SPIKE_MAY_PLACE_ON).addTag(BlockTags.BASE_STONE_NETHER);
-        this.tag(TagRegistry.Blocks.GLOWSTONE_CRYSTAL_SPIKE_MAY_PLACE_ON).addTag(BlockTags.BASE_STONE_NETHER);
-        this.tag(TagRegistry.Blocks.ECHO_CRYSTAL_SPIKE_MAY_PLACE_ON)
+        this.tag(ModTags.Blocks.NETHER_QUARTZ_CRYSTAL_SPIKE_MAY_PLACE_ON).addTag(BlockTags.BASE_STONE_NETHER);
+        this.tag(ModTags.Blocks.GLOWSTONE_CRYSTAL_SPIKE_MAY_PLACE_ON).addTag(BlockTags.BASE_STONE_NETHER);
+        this.tag(ModTags.Blocks.ECHO_CRYSTAL_SPIKE_MAY_PLACE_ON)
                 .add(BlockItemIds.SCULK.block(), BlockItemIds.STONE.block(), BlockItemIds.DEEPSLATE.block());
-        this.tag(TagRegistry.Blocks.PRISMARINE_CRYSTAL_SPIKE_MAY_PLACE_ON)
+        this.tag(ModTags.Blocks.PRISMARINE_CRYSTAL_SPIKE_MAY_PLACE_ON)
                 .add(BlockItemIds.SAND.block(),
                         BlockItemIds.STONE.block(),
                         BlockItemIds.GRAVEL.block(),
                         BlockItemIds.CLAY.block(),
                         BlockItemIds.SANDSTONE.block());
-        this.tag(TagRegistry.Blocks.WRAPPIST_CRYSTAL_SPIKE_MAY_PLACE_ON).add(BlockItemIds.END_STONE.block());
+        this.tag(ModTags.Blocks.WRAPPIST_CRYSTAL_SPIKE_MAY_PLACE_ON).add(BlockItemIds.END_STONE.block());
     }
 }

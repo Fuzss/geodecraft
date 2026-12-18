@@ -4,6 +4,7 @@ import fuzs.geodecraft.common.world.level.block.*;
 import net.minecraft.core.Holder;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -171,7 +172,7 @@ public class BlockRegistry {
     public static final Holder.Reference<Block> ECHO_CRYSTAL_BLOCK = ModRegistry.REGISTRIES.registerBlock(
             "echo_crystal_block",
             Block::new,
-            () -> clusterBlockProperties(MapColor.COLOR_BLACK).sound(SoundType.SCULK_CATALYST));
+            () -> clusterBlockProperties(MapColor.COLOR_BLACK).sound(BlockSoundSets.SCULK_CATALYST));
 
     // Redstone
 
@@ -393,15 +394,15 @@ public class BlockRegistry {
     public static final Holder.Reference<Block> BUDDING_NETHER_GOLD = ModRegistry.REGISTRIES.registerBlock(
             "budding_nether_gold",
             BuddingDropExperienceBlock::goldNugget,
-            () -> buddingNetherProperties().sound(SoundType.NETHER_GOLD_ORE));
+            () -> buddingNetherProperties().sound(BlockSoundSets.NETHER_GOLD_ORE));
     public static final Holder.Reference<Block> BUDDING_BASALT_NETHER_GOLD = ModRegistry.REGISTRIES.registerBlock(
             "budding_basalt_nether_gold",
             BuddingDropExperienceBlock::goldNugget,
-            () -> buddingBasaltProperties().sound(SoundType.NETHER_GOLD_ORE));
+            () -> buddingBasaltProperties().sound(BlockSoundSets.NETHER_GOLD_ORE));
     public static final Holder.Reference<Block> BUDDING_BLACKSTONE_NETHER_GOLD = ModRegistry.REGISTRIES.registerBlock(
             "budding_blackstone_nether_gold",
             BuddingDropExperienceBlock::goldNugget,
-            () -> buddingBlackstoneProperties().sound(SoundType.NETHER_GOLD_ORE));
+            () -> buddingBlackstoneProperties().sound(BlockSoundSets.NETHER_GOLD_ORE));
     public static final Holder.Reference<Block> NETHER_GOLD_CRYSTAL_BLOCK = ModRegistry.REGISTRIES.registerBlock(
             "nether_gold_crystal_block",
             Block::new,
@@ -535,14 +536,14 @@ public class BlockRegistry {
     private static BlockBehaviour.Properties largeBudProperties(MapColor mapColor) {
         // Fix vanilla having the sound types switched for large and medium buds.
         return BlockBehaviour.Properties.ofFullCopy(Blocks.LARGE_AMETHYST_BUD)
-                .sound(SoundType.LARGE_AMETHYST_BUD)
+                .sound(BlockSoundSets.LARGE_AMETHYST_BUD)
                 .mapColor(mapColor);
     }
 
     private static BlockBehaviour.Properties mediumBudProperties(MapColor mapColor) {
         // Fix vanilla having the sound types switched for large and medium buds.
         return BlockBehaviour.Properties.ofFullCopy(Blocks.MEDIUM_AMETHYST_BUD)
-                .sound(SoundType.MEDIUM_AMETHYST_BUD)
+                .sound(BlockSoundSets.MEDIUM_AMETHYST_BUD)
                 .mapColor(mapColor);
     }
 
@@ -575,7 +576,7 @@ public class BlockRegistry {
     }
 
     private static BlockBehaviour.Properties buddingNetherProperties() {
-        return buddingProperties(Blocks.NETHERRACK).strength(3.0F, 3.0F).sound(SoundType.NETHER_ORE);
+        return buddingProperties(Blocks.NETHERRACK).strength(3.0F, 3.0F).sound(BlockSoundSets.NETHER_ORE);
     }
 
     private static BlockBehaviour.Properties buddingBlackstoneProperties() {

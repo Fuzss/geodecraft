@@ -1,19 +1,14 @@
 package fuzs.geodecraft.common.data.recipes;
 
-import com.mojang.datafixers.util.Pair;
 import fuzs.geodecraft.common.init.ItemRegistry;
 import fuzs.geodecraft.common.init.TrimPatternRegistry;
 import fuzs.puzzleslib.common.api.data.v3.recipes.AbstractRecipeProvider;
 import net.minecraft.advancements.Advancement;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.packs.VanillaRecipeProvider;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -137,8 +132,8 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
         this.copySmithingTemplate(ItemRegistry.HEART_ARMOR_TRIM_SMITHING_TEMPLATE.value(),
                 ItemRegistry.PINK_TOPAZ_BLOCK.value());
 
-        smithingTrims().forEach((VanillaRecipeProvider.TrimTemplate trimTemplate) -> {
-            this.trimSmithing(trimTemplate.template(), trimTemplate.patternId(), trimTemplate.recipeId());
+        smithingTrims().forEach((VanillaRecipeProvider.TrimTemplateIds trimTemplate) -> {
+            this.trimSmithing(trimTemplate.templateItem(), trimTemplate.pattern(), trimTemplate.recipe());
         });
     }
 
@@ -161,17 +156,15 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
     /**
      * @see VanillaRecipeProvider#smithingTrims()
      */
-    public static Stream<VanillaRecipeProvider.TrimTemplate> smithingTrims() {
-        return Stream.of(new Pair<>(ItemRegistry.WRAP_ARMOR_TRIM_SMITHING_TEMPLATE.value(), TrimPatternRegistry.WRAP),
-                        new Pair<>(ItemRegistry.CELESTE_ARMOR_TRIM_SMITHING_TEMPLATE.value(), TrimPatternRegistry.CELESTE),
-                        new Pair<>(ItemRegistry.HEART_ARMOR_TRIM_SMITHING_TEMPLATE.value(), TrimPatternRegistry.HEART))
-                .map((Pair<Item, ResourceKey<TrimPattern>> pair) -> {
-                    Item item = pair.getFirst();
-                    ResourceKey<TrimPattern> patternKey = pair.getSecond();
-                    return new VanillaRecipeProvider.TrimTemplate(item,
-                            patternKey,
-                            ResourceKey.create(Registries.RECIPE,
-                                    Identifier.withDefaultNamespace(getItemName(item) + "_smithing_trim")));
-                });
+    public static Stream<VanillaRecipeProvider.TrimTemplateIds> smithingTrims() {
+        return Stream.of(new VanillaRecipeProvider.TrimTemplateIds(
+                        ItemRegistry.WRAP_ARMOR_TRIM_SMITHING_TEMPLATE.key(),
+                        TrimPatternRegistry.WRAP),
+                new VanillaRecipeProvider.TrimTemplateIds(
+                        ItemRegistry.CELESTE_ARMOR_TRIM_SMITHING_TEMPLATE.key(),
+                        TrimPatternRegistry.CELESTE),
+                new VanillaRecipeProvider.TrimTemplateIds(
+                        ItemRegistry.HEART_ARMOR_TRIM_SMITHING_TEMPLATE.key(),
+                        TrimPatternRegistry.HEART));
     }
 }

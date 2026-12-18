@@ -1,7 +1,7 @@
 package fuzs.geodecraft.common.init;
 
 import fuzs.geodecraft.common.Geodecraft;
-import fuzs.puzzleslib.common.api.init.v3.registry.ContentRegistrationHelper;
+import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;

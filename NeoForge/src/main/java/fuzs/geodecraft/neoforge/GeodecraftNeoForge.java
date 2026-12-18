@@ -15,6 +15,7 @@ import fuzs.geodecraft.common.init.TrimPatternRegistry;
 import fuzs.puzzleslib.common.api.core.v1.ModConstructor;
 import fuzs.puzzleslib.neoforge.api.data.v3.core.DataProviderBuilder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.fml.common.Mod;
@@ -35,6 +36,7 @@ public class GeodecraftNeoForge {
                 .addRecipeProvider(ModRecipeProvider::new)
                 .addRecipeProvider(ModBrewingProvider::new);
         DataProviderBuilder.ofBuiltIn(Geodecraft.SILK_TOUCH_BUDDING_BLOCKS_ID, PackType.SERVER_DATA)
+                .addGeneratedNamespace(Identifier.DEFAULT_NAMESPACE)
                 .addLootProvider(ModBlockLootProvider.SilkTouchBuddingBlocks::new, LootContextParamSets.BLOCK);
     }
 }

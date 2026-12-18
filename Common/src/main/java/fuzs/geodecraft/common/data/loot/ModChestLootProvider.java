@@ -2,7 +2,7 @@ package fuzs.geodecraft.common.data.loot;
 
 import fuzs.geodecraft.common.init.ItemRegistry;
 import fuzs.geodecraft.common.init.LootRegistry;
-import fuzs.geodecraft.common.init.TagRegistry;
+import fuzs.geodecraft.common.init.ModTags;
 import fuzs.puzzleslib.common.api.data.v3.loot.AbstractLootSubProvider;
 import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.core.registries.Registries;
@@ -30,14 +30,14 @@ public class ModChestLootProvider extends AbstractLootSubProvider {
                                 .add(LootItem.lootTableItem(ItemRegistry.CELESTE_ARMOR_TRIM_SMITHING_TEMPLATE.value())
                                         .when(LocationCheck.checkLocation(LocationPredicate.Builder.location()
                                                 .setBiomes(this.output.lookup(Registries.BIOME)
-                                                        .getOrThrow(TagRegistry.Biomes.HAS_CELESTITE_GEODE)))))
+                                                        .getOrThrow(ModTags.Biomes.HAS_CELESTITE_GEODE)))))
                                 .add(LootItem.lootTableItem(ItemRegistry.HEART_ARMOR_TRIM_SMITHING_TEMPLATE.value())
                                         .when(LocationCheck.checkLocation(LocationPredicate.Builder.location()
                                                 .setBiomes(this.output.lookup(Registries.BIOME)
-                                                        .getOrThrow(TagRegistry.Biomes.HAS_PINK_TOPAZ_GEODE)))))
+                                                        .getOrThrow(ModTags.Biomes.HAS_PINK_TOPAZ_GEODE)))))
                                 .add(LootItem.lootTableItem(ItemRegistry.WRAP_ARMOR_TRIM_SMITHING_TEMPLATE.value())
                                         .when(LocationCheck.checkLocation(LocationPredicate.Builder.location()
                                                 .setBiomes(this.output.lookup(Registries.BIOME)
-                                                        .getOrThrow(TagRegistry.Biomes.HAS_WRAPPIST_GEODE)))))));
+                                                        .getOrThrow(ModTags.Biomes.HAS_WRAPPIST_GEODE)))))));
     }
 }

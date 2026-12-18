@@ -3,10 +3,9 @@ package fuzs.geodecraft.common.world.level.block.entity;
 import fuzs.geodecraft.common.init.BlockEntityRegistry;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingBlockEntity;
 import fuzs.puzzleslib.common.api.container.v1.ContainerSerializationHelper;
-import fuzs.puzzleslib.common.api.container.v1.ListBackedContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -22,6 +21,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ListBackedContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -64,12 +64,12 @@ public class PedestalBlockEntity extends BlockEntity implements ListBackedContai
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider context) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider context) {
         return this.saveCustomOnly(context);
     }
 
     @Override
-    public NonNullList<ItemStack> getContainerItems() {
+    public NonNullList<ItemStack> getItems() {
         return this.items;
     }
 
@@ -110,13 +110,13 @@ public class PedestalBlockEntity extends BlockEntity implements ListBackedContai
     protected void applyImplicitComponents(DataComponentGetter componentGetter) {
         super.applyImplicitComponents(componentGetter);
         componentGetter.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
-                .copyInto(this.getContainerItems());
+                .copyInto(this.getItems());
     }
 
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
-        components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getContainerItems()));
+        components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getItems()));
     }
 
     @Override

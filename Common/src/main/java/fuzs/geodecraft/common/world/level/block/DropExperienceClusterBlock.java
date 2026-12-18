@@ -3,10 +3,12 @@ package fuzs.geodecraft.common.world.level.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @see net.minecraft.world.level.block.DropExperienceBlock
@@ -69,8 +71,8 @@ public class DropExperienceClusterBlock extends AmethystClusterBlock {
     }
 
     @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack stack, boolean dropExperience) {
-        super.spawnAfterBreak(state, level, pos, stack, dropExperience);
+    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack stack, boolean dropExperience, @Nullable Entity entity) {
+        super.spawnAfterBreak(state, level, pos, stack, dropExperience, entity);
         if (dropExperience) {
             this.tryDropExperience(level, pos, stack, this.xpRange);
         }

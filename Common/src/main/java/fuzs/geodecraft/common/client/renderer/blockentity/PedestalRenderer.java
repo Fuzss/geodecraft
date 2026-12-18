@@ -5,7 +5,7 @@ import com.mojang.math.Axis;
 import fuzs.geodecraft.common.Geodecraft;
 import fuzs.geodecraft.common.client.renderer.blockentity.state.PedestalRenderState;
 import fuzs.geodecraft.common.world.level.block.entity.PedestalBlockEntity;
-import fuzs.puzzleslib.common.api.client.init.v1.ModelLayerFactory;
+import fuzs.puzzleslib.common.api.client.init.v2.model.ModelLayerFactory;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;

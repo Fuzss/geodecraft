@@ -7,7 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
-import fuzs.geodecraft.common.init.TagRegistry;
+import fuzs.geodecraft.common.init.ModTags;
 
 public class ModBiomeTagsProvider extends AbstractTagsProvider<Biome> {
 
@@ -18,50 +18,50 @@ public class ModBiomeTagsProvider extends AbstractTagsProvider<Biome> {
     @Override
     public void addTags(HolderLookup.Provider context) {
         // Geodes
-        this.tag(TagRegistry.Biomes.HAS_CELESTITE_GEODE).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
-        this.tag(TagRegistry.Biomes.HAS_PINK_TOPAZ_GEODE).add(Biomes.CHERRY_GROVE);
-        this.tag(TagRegistry.Biomes.HAS_PRISMARINE_GEODE).addTag(BiomeTags.IS_DEEP_OCEAN);
-        this.tag(TagRegistry.Biomes.HAS_LAPIS_LAZULI_GEODE)
+        this.tag(ModTags.Biomes.HAS_CELESTITE_GEODE).add(Biomes.SWAMP, Biomes.MANGROVE_SWAMP);
+        this.tag(ModTags.Biomes.HAS_PINK_TOPAZ_GEODE).add(Biomes.CHERRY_GROVE);
+        this.tag(ModTags.Biomes.HAS_PRISMARINE_GEODE).addTag(BiomeTags.IS_DEEP_OCEAN);
+        this.tag(ModTags.Biomes.HAS_LAPIS_LAZULI_GEODE)
                 .addTag(BiomeTags.IS_OVERWORLD)
                 .removeOptional("alexscaves:abyssal_chasm");
-        this.tag(TagRegistry.Biomes.HAS_REDSTONE_GEODE)
+        this.tag(ModTags.Biomes.HAS_REDSTONE_GEODE)
                 .addTag(BiomeTags.IS_OVERWORLD)
                 .removeOptional("alexscaves:abyssal_chasm");
-        this.tag(TagRegistry.Biomes.HAS_EMERALD_GEODE).addTag(BiomeTags.IS_MOUNTAIN);
-        this.tag(TagRegistry.Biomes.HAS_DIAMOND_GEODE)
+        this.tag(ModTags.Biomes.HAS_EMERALD_GEODE).addTag(BiomeTags.IS_MOUNTAIN);
+        this.tag(ModTags.Biomes.HAS_DIAMOND_GEODE)
                 .addTag(BiomeTags.IS_OVERWORLD)
                 .removeOptional("alexscaves:abyssal_chasm");
-        this.tag(TagRegistry.Biomes.HAS_ECHO_GEODE)
+        this.tag(ModTags.Biomes.HAS_ECHO_GEODE)
                 .add(Biomes.DEEP_DARK)
                 .addOptional("deeperdarker:blooming_caverns")
                 .addOptional("deeperdarker:deeplands")
                 .addOptional("deeperdarker:echoing_forest")
                 .addOptional("deeperdarker:overcast_columns");
-        this.tag(TagRegistry.Biomes.HAS_NETHER_QUARTZ_GEODE)
+        this.tag(ModTags.Biomes.HAS_NETHER_QUARTZ_GEODE)
                 .add(Biomes.NETHER_WASTES, Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST, Biomes.SOUL_SAND_VALLEY);
-        this.tag(TagRegistry.Biomes.HAS_NETHER_GOLD_NUGGET_GEODE)
+        this.tag(ModTags.Biomes.HAS_NETHER_GOLD_NUGGET_GEODE)
                 .add(Biomes.NETHER_WASTES, Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST, Biomes.SOUL_SAND_VALLEY);
-        this.tag(TagRegistry.Biomes.HAS_NETHER_GLOWSTONE_GEODE)
+        this.tag(ModTags.Biomes.HAS_NETHER_GLOWSTONE_GEODE)
                 .add(Biomes.NETHER_WASTES, Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST, Biomes.SOUL_SAND_VALLEY);
-        this.tag(TagRegistry.Biomes.HAS_NETHER_ANCIENT_DEBRIS_GEODE)
+        this.tag(ModTags.Biomes.HAS_NETHER_ANCIENT_DEBRIS_GEODE)
                 .add(Biomes.NETHER_WASTES, Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST, Biomes.SOUL_SAND_VALLEY);
-        this.tag(TagRegistry.Biomes.HAS_BASALT_QUARTZ_GEODE).add(Biomes.BASALT_DELTAS);
-        this.tag(TagRegistry.Biomes.HAS_BASALT_GLOWSTONE_GEODE).add(Biomes.BASALT_DELTAS);
-        this.tag(TagRegistry.Biomes.HAS_BASALT_GOLD_NUGGET_GEODE).add(Biomes.BASALT_DELTAS);
-        this.tag(TagRegistry.Biomes.HAS_BASALT_ANCIENT_DEBRIS_GEODE).add(Biomes.BASALT_DELTAS);
-        this.tag(TagRegistry.Biomes.HAS_WRAPPIST_GEODE).add(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS);
+        this.tag(ModTags.Biomes.HAS_BASALT_QUARTZ_GEODE).add(Biomes.BASALT_DELTAS);
+        this.tag(ModTags.Biomes.HAS_BASALT_GLOWSTONE_GEODE).add(Biomes.BASALT_DELTAS);
+        this.tag(ModTags.Biomes.HAS_BASALT_GOLD_NUGGET_GEODE).add(Biomes.BASALT_DELTAS);
+        this.tag(ModTags.Biomes.HAS_BASALT_ANCIENT_DEBRIS_GEODE).add(Biomes.BASALT_DELTAS);
+        this.tag(ModTags.Biomes.HAS_WRAPPIST_GEODE).add(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS);
         // Crystals
-        this.tag(TagRegistry.Biomes.HAS_ECHO_CRYSTAL)
+        this.tag(ModTags.Biomes.HAS_ECHO_CRYSTAL)
                 .add(Biomes.DEEP_DARK)
                 .addOptional("deeperdarker:blooming_caverns")
                 .addOptional("deeperdarker:deeplands")
                 .addOptional("deeperdarker:echoing_forest")
                 .addOptional("deeperdarker:overcast_columns");
-        this.tag(TagRegistry.Biomes.HAS_QUARTZ_CRYSTAL)
+        this.tag(ModTags.Biomes.HAS_QUARTZ_CRYSTAL)
                 .add(Biomes.NETHER_WASTES, Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST, Biomes.SOUL_SAND_VALLEY);
-        this.tag(TagRegistry.Biomes.HAS_GLOWSTONE_CRYSTAL)
+        this.tag(ModTags.Biomes.HAS_GLOWSTONE_CRYSTAL)
                 .add(Biomes.NETHER_WASTES, Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST, Biomes.SOUL_SAND_VALLEY);
-        this.tag(TagRegistry.Biomes.HAS_WRAPPIST_CRYSTAL).add(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS);
-        this.tag(TagRegistry.Biomes.HAS_PRISMARINE_CRYSTAL).addTag(BiomeTags.IS_DEEP_OCEAN);
+        this.tag(ModTags.Biomes.HAS_WRAPPIST_CRYSTAL).add(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS);
+        this.tag(ModTags.Biomes.HAS_PRISMARINE_CRYSTAL).addTag(BiomeTags.IS_DEEP_OCEAN);
     }
 }

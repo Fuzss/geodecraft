@@ -181,7 +181,7 @@ public class ModModelProvider extends AbstractModelProvider {
      * @see BlockModelGenerators#registerSimpleFlatItemModel(Block)
      */
     public final void createAmethystCluster(Block block, ModelTemplate template, BlockModelGenerators generator) {
-        generator.createAmethystCluster(block);
+        generator.createCrystalCluster(block);
         Identifier itemModel = template.create(ModelLocationHelper.getItemModel(block.asItem()),
                 TextureMapping.layer0(ModelLocationHelper.getBlockTexture(block)),
                 generator.modelOutput);
