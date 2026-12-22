@@ -13,7 +13,7 @@
 
 | Branch | Status | Links | Downloads |
 | --- | --- | --- | --- |
-| [1.21.1](https://github.com/Fuzss/geodecraft/tree/1.21.1) | ✅&nbsp;Primary | 📜&nbsp;[History](https://github.com/Fuzss/geodecraft/commits/1.21.1)<br />📖&nbsp;[README.md](https://github.com/Fuzss/geodecraft/blob/1.21.1/README.md)<br />📝&nbsp;[CHANGELOG.md](https://github.com/Fuzss/geodecraft/blob/1.21.1/CHANGELOG.md) | n/a |
+| [1.21.1](https://github.com/Fuzss/geodecraft/tree/1.21.1) | ✅&nbsp;Maintained | 📜&nbsp;[History](https://github.com/Fuzss/geodecraft/commits/1.21.1)<br />📖&nbsp;[README.md](https://github.com/Fuzss/geodecraft/blob/1.21.1/README.md)<br />📝&nbsp;[CHANGELOG.md](https://github.com/Fuzss/geodecraft/blob/1.21.1/CHANGELOG.md) | n/a |
 
 ---
 
